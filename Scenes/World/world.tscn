@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://ck35dfj1rjwcd"]
+
+[ext_resource type="PackedScene" uid="uid://ck4a624iaixx1" path="res://Scenes/Player/Player.tscn" id="1_t1gg8"]
+
+[sub_resource type="Environment" id="Environment_pp5cw"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pp5cw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pp5cw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t1gg8"]
+size = Vector3(1.9398375, 0.6671004, 1.998848)
+
+[sub_resource type="Gradient" id="Gradient_3rhlx"]
+colors = PackedColorArray(0, 1, 0, 1, 0, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yp2ti"]
+gradient = SubResource("Gradient_3rhlx")
+fill_to = Vector2(0.7673267, 0.6732673)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t1gg8"]
+albedo_texture = SubResource("GradientTexture2D_yp2ti")
+
+[sub_resource type="BoxMesh" id="BoxMesh_pp5cw"]
+material = SubResource("StandardMaterial3D_t1gg8")
+size = Vector3(0.043518066, 4.3585205, 1.4663086)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t1gg8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yp2ti"]
+size = Vector3(0.04748535, 4.320862, 1.4663696)
+
+[node name="World" type="Node3D" unique_id=961576306]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1290735106]
+transform = Transform3D(-0.039604604, 0.9992154, -2.5252261e-10, -0.030351229, -0.001202992, 0.9995386, 0.9987544, 0.039586328, 0.030375062, 0, 5.7649636, 0)
+visible = false
+light_energy = 1.475
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1924739281]
+environment = SubResource("Environment_pp5cw")
+
+[node name="Player" parent="." unique_id=1589349966 instance=ExtResource("1_t1gg8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0523882, 0)
+
+[node name="Prototype" type="Node3D" parent="." unique_id=1789454931]
+
+[node name="Floor" type="MeshInstance3D" parent="Prototype" unique_id=1594492687]
+transform = Transform3D(8.877375, 0, 0, 0, 1, 0, 0, 0, 6.794588, 0, 0, 0)
+mesh = SubResource("PlaneMesh_pp5cw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Prototype/Floor" unique_id=280694020]
+physics_material_override = SubResource("PhysicsMaterial_pp5cw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Prototype/Floor/StaticBody3D" unique_id=651277749]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0.02960547, -0.13092518, -0.016201133)
+shape = SubResource("BoxShape3D_t1gg8")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Prototype" unique_id=726151810]
+transform = Transform3D(0.9997889, 0.0008298787, -0.020530326, 0.020547092, -0.040380433, 0.99897313, 3.0077922e-09, -0.9991841, -0.04038896, 0.11223984, 7.541573, 0.16322589)
+light_energy = 16.0
+light_volumetric_fog_energy = 0.0
+spot_range = 10.435
+spot_angle = 29.918941
+
+[node name="Wall" type="MeshInstance3D" parent="Prototype" unique_id=1465106552]
+transform = Transform3D(8.877375, 0, 0, 0, 1, 0, 0, 0, 6.794588, 8.617065, 2.1525948, 1.7651197)
+mesh = SubResource("BoxMesh_pp5cw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Prototype/Wall" unique_id=1669624279]
+physics_material_override = SubResource("PhysicsMaterial_t1gg8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Prototype/Wall/StaticBody3D" unique_id=1576226759]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0.0003684759, 0.019275665, 0.0005262494)
+shape = SubResource("BoxShape3D_yp2ti")
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Prototype" unique_id=1953029344]
+transform = Transform3D(0.9997889, 0.0008298787, -0.020530326, 0.020547092, -0.040380433, 0.99897313, 3.0077922e-09, -0.9991841, -0.04038896, 7.5377297, 7.541573, 0.16322589)
+light_energy = 16.0
+light_volumetric_fog_energy = 0.0
+spot_range = 10.435
+spot_angle = 29.918941

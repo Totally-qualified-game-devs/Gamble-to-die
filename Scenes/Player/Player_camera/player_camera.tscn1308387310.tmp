@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://degx8q6qy1gl5"]
+
+[ext_resource type="Script" uid="uid://x12c4iinl7ol" path="res://Scripts/Player/Player_camera/player_camera.gd" id="1_4sddg"]
+
+[node name="PlayerCamera" type="Camera3D" unique_id=1996600193]
+script = ExtResource("1_4sddg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=135597692]
+offset_left = 500.0
+offset_top = 300.0
+offset_right = 520.0
+offset_bottom = 320.0
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=891495048]
