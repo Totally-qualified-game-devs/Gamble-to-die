@@ -2,5 +2,21 @@
 
 [ext_resource type="Script" uid="uid://cv6awup0uepgu" path="res://Scripts/slotmachine.gd" id="1_fad38"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_pp5cw"]
+size = Vector3(1, 1.328125, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pp5cw"]
+size = Vector3(1, 1.324646, 1)
+
 [node name="Slot_Machine" type="Node3D" unique_id=1350587663]
 script = ExtResource("1_fad38")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=397447005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1640625, 0)
+mesh = SubResource("BoxMesh_pp5cw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=550171932]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=2035425567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004547119, 0)
+shape = SubResource("BoxShape3D_pp5cw")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ck35dfj1rjwcd"]
 
 [ext_resource type="PackedScene" uid="uid://ck4a624iaixx1" path="res://Scenes/Player/Player.tscn" id="1_t1gg8"]
+[ext_resource type="PackedScene" uid="uid://dlfixquo6red4" path="res://Scenes/slotmachine.tscn" id="2_yp2ti"]
 
 [sub_resource type="Environment" id="Environment_pp5cw"]
 
@@ -80,3 +81,6 @@ light_energy = 16.0
 light_volumetric_fog_energy = 0.0
 spot_range = 10.435
 spot_angle = 29.918941
+
+[node name="Slot_Machine" parent="." unique_id=1350587663 instance=ExtResource("2_yp2ti")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4943186, 0.70262504, 2.2551455)
