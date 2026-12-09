@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlfixquo6red4"]
+
+[ext_resource type="Script" uid="uid://cv6awup0uepgu" path="res://Scripts/slotmachine.gd" id="1_fad38"]
+
+[node name="Slot_Machine" type="Node3D" unique_id=1350587663]
+script = ExtResource("1_fad38")
