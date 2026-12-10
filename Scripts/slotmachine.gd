@@ -44,6 +44,9 @@ var is_rolling: bool = false
 	
 var player_total_earnings:float = 0.0
 signal earnings_changed(new_total: float)
+
+signal noise_level(noise_total: float)
+var noise:float=0.0
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -64,6 +67,13 @@ func _ready() -> void:
 	if camera:
 		earnings_changed.connect(camera.set_earnings_text)
 	earnings_changed.emit(player_total_earnings)
+	
+	
+
+	var monster = get_tree().get_first_node_in_group("Monster")
+	if monster:
+		noise_level.connect(monster.set_noise_level)
+	noise_level.emit(noise)
 	
 	
 func _input(event: InputEvent) -> void:
@@ -90,6 +100,8 @@ func set_dial_value(level:int)-> void:
 							#Set money value
 		Money = 50
 		Cash = 100
+		
+		noise = 1
 		
 	elif Dial_level == 2:
 		print("Level 2")
