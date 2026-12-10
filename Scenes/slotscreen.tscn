@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://7gb6yum4l8b8"]
+
+[ext_resource type="Texture2D" uid="uid://b2piyrmj13fia" path="res://Assets/Images/Icons/Cash.png" id="1_5i25m"]
+[ext_resource type="Texture2D" uid="uid://ckavxjby2wo1f" path="res://Assets/Images/Icons/8 ball.png" id="2_bhqud"]
+[ext_resource type="Texture2D" uid="uid://b8wfpi344cog6" path="res://Assets/Images/Icons/Godot.png" id="3_rf8ci"]
+
+[node name="Control" type="Control" unique_id=1215887117]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1503121476]
+layout_mode = 0
+offset_right = 700.0
+offset_bottom = 400.0
+scale = Vector2(1.4400012, 1.5006664)
+color = Color(1, 0.8901961, 0.654902, 1)
+
+[node name="Wheel1" type="TextureRect" parent="." unique_id=1667924967]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 216.0
+offset_right = 553.0
+offset_bottom = 416.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_5i25m")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Wheel2" type="TextureRect" parent="." unique_id=1715607435]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 214.0
+offset_right = 698.0
+offset_bottom = 414.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_bhqud")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Wheel3" type="TextureRect" parent="." unique_id=782292171]
+layout_mode = 0
+offset_left = 641.0
+offset_top = 206.0
+offset_right = 841.0
+offset_bottom = 406.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_rf8ci")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Wheel_Rects" type="HBoxContainer" parent="." unique_id=107173415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = 206.0
+offset_right = 217.0
+offset_bottom = -194.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 0

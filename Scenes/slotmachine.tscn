@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://dlfixquo6red4"]
 
 [ext_resource type="Script" uid="uid://cv6awup0uepgu" path="res://Scripts/slotmachine.gd" id="1_fad38"]
+[ext_resource type="AudioStream" uid="uid://ds5fsi1euqc8x" path="res://Assets/Sound/SFX/NA - Slot Machine - Sound Effect.mp3" id="2_0k3v5"]
+[ext_resource type="PackedScene" uid="uid://7gb6yum4l8b8" path="res://Scenes/slotscreen.tscn" id="3_34cmk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h05jv"]
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_sh3ki"]
+material = SubResource("StandardMaterial3D_h05jv")
+size = Vector3(0.07080224, 0.569458, 0.7133789)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yewy0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yewy0"]
+size = Vector3(0.012817383, 0.5695801, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pp5cw"]
 size = Vector3(1, 1.328125, 1)
@@ -11,6 +25,17 @@ size = Vector3(1, 1.324646, 1)
 [node name="Slot_Machine" type="Node3D" unique_id=1350587663]
 script = ExtResource("1_fad38")
 
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=853835132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5208423, 0.3695988, 0.002756983)
+mesh = SubResource("BoxMesh_sh3ki")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Screen" unique_id=1113806294]
+physics_material_override = SubResource("PhysicsMaterial_yewy0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Screen/StaticBody3D" unique_id=1606355205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00030517578, -0.0015869141, 0)
+shape = SubResource("BoxShape3D_yewy0")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=397447005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1640625, 0)
 mesh = SubResource("BoxMesh_pp5cw")
@@ -20,3 +45,14 @@ mesh = SubResource("BoxMesh_pp5cw")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=2035425567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004547119, 0)
 shape = SubResource("BoxShape3D_pp5cw")
+
+[node name="Spin_Sound" type="AudioStreamPlayer3D" parent="." unique_id=55869214]
+stream = ExtResource("2_0k3v5")
+
+[node name="ScreenViewport" type="SubViewport" parent="." unique_id=1494144145]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(1200, 1300)
+render_target_update_mode = 4
+
+[node name="Control" parent="ScreenViewport" unique_id=1215887117 instance=ExtResource("3_34cmk")]

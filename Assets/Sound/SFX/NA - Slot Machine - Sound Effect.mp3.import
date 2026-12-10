@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ds5fsi1euqc8x"
+path="res://.godot/imported/NA - Slot Machine - Sound Effect.mp3-2c487d9d3c3b1c806702fbd7a015bbc8.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound/SFX/NA - Slot Machine - Sound Effect.mp3"
+dest_files=["res://.godot/imported/NA - Slot Machine - Sound Effect.mp3-2c487d9d3c3b1c806702fbd7a015bbc8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
