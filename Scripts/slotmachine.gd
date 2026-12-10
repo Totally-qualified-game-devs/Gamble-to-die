@@ -37,14 +37,13 @@ var is_rolling: bool = false
 	"Magic 8 ball": preload("res://Assets/Images/Icons/8 ball.png"),
 	"John GODOT": preload("res://Assets/Images/Icons/Godot.png"),
 	"Jame gam guy": preload("res://Assets/Images/Icons/JameGam.png"),
-	#"Diamonds": preload("res://Assets/Images/Icons/Diamonds.png"),
+	"Diamonds": preload("res://Assets/Images/Icons/diamond (1).png"),
 	"Techno's crown": preload("res://Assets/Images/Icons/Crowns.png"),
-	#"MrBeast": preload("res://Assets/Images/Icons/Money.png"),
+	"MrBeast": preload("res://Assets/Images/Icons/Mrbeast.png"),
 	"pirate token": preload("res://Assets/Images/Icons/PirateToken.png"),}
 	
 var player_total_earnings:float = 0.0
-	
-	
+signal earnings_changed(new_total: float)
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -60,6 +59,11 @@ func _ready() -> void:
 	
 	for i in range(wheel_rects.size()):
 		_apply_icon(i, "Money")
+		
+	var camera = get_tree().get_first_node_in_group("player_camera")
+	if camera:
+		earnings_changed.connect(camera.set_earnings_text)
+	earnings_changed.emit(player_total_earnings)
 	
 	
 func _input(event: InputEvent) -> void:
@@ -263,10 +267,13 @@ func spin_wheels()-> void:
 			player_total_earnings += Cash
 		elif outcome == "Money":
 			player_total_earnings += Money
-		elif outcome == "PirateToken":
+		elif outcome == "pirate token":
 			player_total_earnings += 15000
+	
 	print("Spin result (Dial %d): %s" % [Dial_level, " | ".join(results)])
+	earnings_changed.emit(player_total_earnings)
 	print(player_total_earnings	)
+
 
 	
 	is_rolling = false

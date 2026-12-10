@@ -14,6 +14,7 @@ const SENSITIVITY : float = 0.2
 
 var current_interaction_target: Node3D = null
 var mouse_locked : bool = true
+@export var label: Label
 
 func interact_with_object() -> void:
 	if !mouse_locked or !interaction_ray.is_colliding(): return
@@ -76,3 +77,6 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	check_ray_collision()
+	
+func set_earnings_text(amount: float) -> void:
+	label.text = "Total: %d" % int(amount)

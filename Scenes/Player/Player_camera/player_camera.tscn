@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://x12c4iinl7ol" path="res://Scripts/Player/Player_camera/player_camera.gd" id="1_4sddg"]
 
-[node name="PlayerCamera" type="Camera3D" unique_id=1996600193 node_paths=PackedStringArray("interaction_ray", "reticle")]
+[node name="PlayerCamera" type="Camera3D" unique_id=1996600193 node_paths=PackedStringArray("interaction_ray", "reticle", "label") groups=["player_camera"]]
 script = ExtResource("1_4sddg")
 interaction_ray = NodePath("RayCast3D")
 reticle = NodePath("reticle")
+label = NodePath("UI/Label")
 
 [node name="reticle" type="ColorRect" parent="." unique_id=135597692]
 anchors_preset = 8
@@ -23,3 +24,13 @@ scale = Vector2(0.2, 0.2)
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=891495048]
 target_position = Vector3(0, 0, -30)
+
+[node name="UI" type="Node" parent="." unique_id=92439490]
+
+[node name="Label" type="Label" parent="UI" unique_id=1949178080]
+offset_left = 393.0
+offset_right = 437.0
+offset_bottom = 23.0
+text = "Total:"
+horizontal_alignment = 1
+vertical_alignment = 1
