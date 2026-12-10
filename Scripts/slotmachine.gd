@@ -41,6 +41,11 @@ var is_rolling: bool = false
 	"Techno's crown": preload("res://Assets/Images/Icons/Crowns.png"),
 	#"MrBeast": preload("res://Assets/Images/Icons/Money.png"),
 	"pirate token": preload("res://Assets/Images/Icons/PirateToken.png"),}
+	
+var player_total_earnings:float = 0.0
+	
+	
+	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if screen_mesh and screen_viewport:
@@ -254,6 +259,14 @@ func spin_wheels()-> void:
 		_apply_icon(i, outcome)
 		results.append(outcome)
 		print ("Wheel %d -> %s" % [i + 1, outcome] )
+		if outcome == "Cash":
+			player_total_earnings += Cash
+		elif outcome == "Money":
+			player_total_earnings += Money
+		elif outcome == "PirateToken":
+			player_total_earnings += 15000
 	print("Spin result (Dial %d): %s" % [Dial_level, " | ".join(results)])
+	print(player_total_earnings	)
+
 	
 	is_rolling = false
