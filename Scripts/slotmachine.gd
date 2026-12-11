@@ -73,7 +73,7 @@ func _ready() -> void:
 	var monster = get_tree().get_first_node_in_group("Monster")
 	if monster:
 		noise_level.connect(monster.set_noise_level)
-	noise_level.emit(noise)
+
 	
 	
 func _input(event: InputEvent) -> void:
@@ -115,6 +115,8 @@ func set_dial_value(level:int)-> void:
 		Money = 55
 		Cash = 110
 		
+		noise = 2
+		
 	elif Dial_level == 3:
 		print("Level 3")
 							# set rarity odds
@@ -127,6 +129,8 @@ func set_dial_value(level:int)-> void:
 		Money = 60
 		Cash = 120
 		
+		noise = 3
+		
 	elif Dial_level == 4:
 		print("Level 4")
 		common = 60.0
@@ -138,6 +142,8 @@ func set_dial_value(level:int)-> void:
 		Money = 80
 		Cash = 150
 		
+		noise = 4
+		
 	elif Dial_level == 5:
 		print("Level 5")
 		common = 60.0
@@ -148,6 +154,9 @@ func set_dial_value(level:int)-> void:
 							#Set money value
 		Money = 200
 		Cash = 250
+		
+		noise = 5
+		
 	elif Dial_level == 6:
 		print("Level 6")
 		common = 60.0
@@ -158,6 +167,9 @@ func set_dial_value(level:int)-> void:
 							#Set money value
 		Money = 220
 		Cash = 280
+		
+		noise = 6
+		
 	elif Dial_level == 7:
 		print("Level 7")
 		common = 60.0
@@ -168,6 +180,9 @@ func set_dial_value(level:int)-> void:
 							#Set money value
 		Money = 250
 		Cash = 300
+		
+		noise = 7
+		
 	elif Dial_level == 8:
 		print("Level 8")
 		common = 60.0
@@ -178,6 +193,9 @@ func set_dial_value(level:int)-> void:
 							#Set money value
 		Money = 300
 		Cash = 350
+		
+		noise = 8
+	
 	elif Dial_level == 9:
 		print("Level 9")
 		common = 60.0
@@ -188,6 +206,9 @@ func set_dial_value(level:int)-> void:
 							#Set money value
 		Money = 350
 		Cash = 400
+		
+		noise = 9
+		
 	elif Dial_level == 10:
 		print("Level 10")
 		common = 60.0
@@ -198,6 +219,9 @@ func set_dial_value(level:int)-> void:
 							#Set money value
 		Money = 500
 		Cash = 600
+		
+		noise = 10
+		
 	elif Dial_level == 11:
 		print("Level 11")
 		common = 1.0
@@ -208,6 +232,8 @@ func set_dial_value(level:int)-> void:
 									#Set money value
 		Money = 1000
 		Cash = 1000
+		
+		noise = 11
 	update_item_arrays()
 	
 	
@@ -284,6 +310,7 @@ func spin_wheels()-> void:
 	
 	print("Spin result (Dial %d): %s" % [Dial_level, " | ".join(results)])
 	earnings_changed.emit(player_total_earnings)
+	noise_level.emit(noise)
 	print(player_total_earnings	)
 
 

@@ -7,13 +7,11 @@
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_sh3ki"]
 radius = 0.5180664
 
-[node name="Monster" type="Node3D" unique_id=921082501]
+[node name="Monster" type="CharacterBody3D" unique_id=452201968]
 script = ExtResource("1_xhoai")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=679672255]
 mesh = SubResource("CylinderMesh_yewy0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1143095711]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=400961245]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=400961245]
 shape = SubResource("CylinderShape3D_sh3ki")

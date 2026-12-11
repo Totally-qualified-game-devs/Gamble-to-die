@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ck4a624iaixx1" path="res://Scenes/Player/Player.tscn" id="1_t1gg8"]
 [ext_resource type="PackedScene" uid="uid://dlfixquo6red4" path="res://Scenes/slotmachine.tscn" id="2_yp2ti"]
+[ext_resource type="PackedScene" uid="uid://64osqjxqnpuf" path="res://Scenes/monster.tscn" id="3_3rhlx"]
 
 [sub_resource type="Environment" id="Environment_pp5cw"]
 
@@ -47,7 +48,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0523882, 0)
 [node name="Prototype" type="Node3D" parent="." unique_id=1789454931]
 
 [node name="Floor" type="MeshInstance3D" parent="Prototype" unique_id=1594492687]
-transform = Transform3D(8.877375, 0, 0, 0, 1, 0, 0, 0, 6.794588, 0, 0, 0)
+transform = Transform3D(27.410812, 0, 0, 0, 1, 0, 0, 0, 33.4202, 0, 0, 0)
 mesh = SubResource("PlaneMesh_pp5cw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Prototype/Floor" unique_id=280694020]
@@ -65,7 +66,7 @@ spot_range = 10.435
 spot_angle = 29.918941
 
 [node name="Wall" type="MeshInstance3D" parent="Prototype" unique_id=1465106552]
-transform = Transform3D(8.877375, 0, 0, 0, 1, 0, 0, 0, 6.794588, 8.617065, 2.1525948, 1.7651197)
+transform = Transform3D(8.877375, 0, 0, 0, 1, 0, 0, 0, 6.794588, 2.7589345, 2.1525948, 1.7651197)
 mesh = SubResource("BoxMesh_pp5cw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Prototype/Wall" unique_id=1669624279]
@@ -82,5 +83,19 @@ light_volumetric_fog_energy = 0.0
 spot_range = 10.435
 spot_angle = 29.918941
 
+[node name="Wall2" type="MeshInstance3D" parent="Prototype" unique_id=531069367]
+transform = Transform3D(8.877375, 0, 0, 0, 1, 0, 0, 0, 6.794588, -5.556091, 2.1525948, 1.7651197)
+mesh = SubResource("BoxMesh_pp5cw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Prototype/Wall2" unique_id=1652714582]
+physics_material_override = SubResource("PhysicsMaterial_t1gg8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Prototype/Wall2/StaticBody3D" unique_id=215208798]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0.0003684759, 0.019275665, 0.0005262494)
+shape = SubResource("BoxShape3D_yp2ti")
+
 [node name="Slot_Machine" parent="." unique_id=1350587663 instance=ExtResource("2_yp2ti")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4943186, 0.70262504, 2.2551455)
+
+[node name="Monster" parent="." unique_id=921082501 instance=ExtResource("3_3rhlx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.373232, 1.202625, 4.5327377)
