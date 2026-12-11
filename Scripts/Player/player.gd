@@ -55,7 +55,31 @@ func decide_is_audible () -> bool:
 
 #endregion
 
+var is_hiding: bool = false
+var _nearby_hiding_spot: Node = null
+var _can_move: bool = true
 
+func set_hiding_spot(spot: Node) -> void:
+	_nearby_hiding_spot = spot
+	
+func set_hiding(hide_state: bool) -> void:
+	if hide_state == is_hiding:
+		return
+
+	if hide_state and _nearby_hiding_spot != null:
+		is_hiding = true
+		_can_move = false
+		velocity = Vector3.ZERO
+	elif not hide_state:
+		is_hiding = false
+		_can_move = true
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("Interact"):
+		if is_hiding:
+			set_hiding(false)
+		elif _nearby_hiding_spot != null:
+			set_hiding(true)
 
 func _physics_process(delta: float) -> void:
 	

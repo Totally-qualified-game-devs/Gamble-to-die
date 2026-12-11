@@ -36,11 +36,11 @@ var is_rolling: bool = false
 	"Cash": preload("res://Assets/Images/Icons/Cash.png"),
 	"Magic 8 ball": preload("res://Assets/Images/Icons/8 ball.png"),
 	"John GODOT": preload("res://Assets/Images/Icons/Godot.png"),
-	"Jame gam guy": preload("res://Assets/Images/Icons/JameGam.png"),
+	"Jame gam guy": preload("res://Assets/Images/Icons/Jamegam.png"),
 	"Diamonds": preload("res://Assets/Images/Icons/diamond (1).png"),
 	"Techno's crown": preload("res://Assets/Images/Icons/Crowns.png"),
 	"MrBeast": preload("res://Assets/Images/Icons/Mrbeast.png"),
-	"pirate token": preload("res://Assets/Images/Icons/PirateToken.png"),}
+	"pirate token": preload("res://Assets/Images/Icons/Piratetoken.png"),}
 	
 var player_total_earnings:float = 0.0
 signal earnings_changed(new_total: float)
@@ -70,7 +70,7 @@ func _ready() -> void:
 	
 	
 
-	var monster = get_tree().get_first_node_in_group("Monster")
+	var monster = get_tree().get_first_node_in_group("monster")
 	if monster:
 		noise_level.connect(monster.set_noise_level)
 

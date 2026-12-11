@@ -1,17 +1,24 @@
 [gd_scene format=3 uid="uid://64osqjxqnpuf"]
 
 [ext_resource type="Script" uid="uid://dye7nnrteqpqh" path="res://Scripts/monster.gd" id="1_xhoai"]
+[ext_resource type="PackedScene" uid="uid://ck5rwy7rd7hv0" path="res://Assets/Models/John from bobs bday/Johntexture.glb" id="2_i44lo"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_yewy0"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_sh3ki"]
 radius = 0.5180664
 
-[node name="Monster" type="CharacterBody3D" unique_id=452201968]
+[node name="Monster" type="CharacterBody3D" unique_id=452201968 groups=["monster"]]
 script = ExtResource("1_xhoai")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=679672255]
+visible = false
 mesh = SubResource("CylinderMesh_yewy0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=400961245]
 shape = SubResource("CylinderShape3D_sh3ki")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2098701386]
+
+[node name="Johntexture" parent="." unique_id=1874045651 instance=ExtResource("2_i44lo")]
+transform = Transform3D(-0.39461347, 0, -0.009409751, 0, 0.38752544, 0, 0.008136302, 0, -0.45637614, 0, 0.5888249, 0.04830122)
